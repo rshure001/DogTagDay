@@ -1,0 +1,5 @@
+Free-route publish trigger for Everything Hub.
+The Everything Hub browser search client reads the public crawler manifest directly from:
+https://raw.githubusercontent.com/rshure001/EverythingHub-Crawler/main/public-search/manifest.json
+Current verified manifest: 245826 pages, 771 SHA-256-verified shards.
+No paid search backend is required for the browser's primary web-search index.
