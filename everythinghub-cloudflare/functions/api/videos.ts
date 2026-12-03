@@ -4,7 +4,7 @@ export const onRequest = async ({ request }: any) => {
   if (request.method !== "GET") return Response.json({ error: "Use GET." }, { status: 405, headers });
   const q = (new URL(request.url).searchParams.get("q") || "").trim().slice(0, 180);
   if (q.length < 2) return Response.json({ results: [], count: 0, providers: [] }, { headers });
-  const terms = q.toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g, " ").split(/\\s+/).filter(Boolean);
+  const terms = q.toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
   const score = (item: any) => {
     const title = String(item.title || "").toLowerCase();
     const snippet = String(item.snippet || "").toLowerCase();
