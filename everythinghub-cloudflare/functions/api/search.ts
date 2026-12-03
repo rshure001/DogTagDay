@@ -43,7 +43,7 @@ function parseBingRss(xml: string, limit: number): Item[] {
     try {
       const target = new URL(link);
       if (!title || !["http:", "https:"].includes(target.protocol)) continue;
-      items.push({ title, url: target.href, snippet, source: target.hostname.replace(/^www\\./i, "") });
+      items.push({ title, url: target.href, snippet, source: target.hostname.replace(/^www\./i, "") });
       if (items.length >= limit) break;
     } catch { /* ignore malformed feed entries */ }
   }
