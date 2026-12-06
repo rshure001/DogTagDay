@@ -1,0 +1,37 @@
+name: Everything Hub crawler fallback
+
+# Backend-only scheduler for Everything Hub. This workflow does not build or deploy the DogTagDay website.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: everything-hub-crawler-fallback
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [1, 2, 3, 4, 5]
+    env:
+      SUPABASE_URL: "https://vdceayvfgkwpgwixrhwi.supabase.co"
+      SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZkY2VheXZmZ2t3cGd3aXhyaHdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzOTE3MDMsImV4cCI6MjEwODk2NzcwM30.ITwr6QYWx5aB6VB35gqP83hNTcgbbWGDZF0J40Dr_aA"
+    steps:
+      - name: Dispatch one bounded crawler batch
+        shell: bash
+        run: |
+          curl --silent --show-error --fail-with-body --max-time 120 \
+            --request POST \
+            --header "apikey: ${SUPABASE_ANON_KEY}" \
+            --header "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            --header "Content-Type: application/json" \
+            --data '{"source":"github-actions-fallback","batch_size":5}' \
+            "${SUPABASE_URL}/functions/v1/everything-hub-crawler"
