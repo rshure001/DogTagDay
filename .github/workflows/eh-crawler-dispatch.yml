@@ -2,6 +2,9 @@ name: Everything Hub crawler fallback
 
 # Backend-only scheduler for Everything Hub. This workflow does not build or deploy the DogTagDay website.
 on:
+  push:
+    paths:
+      - ".github/workflows/eh-crawler-dispatch.yml"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -23,7 +26,7 @@ jobs:
         slot: [1, 2, 3, 4, 5]
     env:
       SUPABASE_URL: "https://vdceayvfgkwpgwixrhwi.supabase.co"
-      SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZkY2VheXZmZ2t3cGd3aXhyaHdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzOTE3MDMsImV4cCI6MjEwODk2NzcwM30.ITwr6QYWx5aB6VB35gqP83hNTcgbbWGDZF0J40Dr_aA"
+      SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiLCJyZWYiOiJ2ZGNlYXl2Zmdrd3Bnd2l4cmh3aSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzkzMzkxNzAzLCJleHAiOjIxMDg5Njc3MDN9.ITwr6QYWx5aB6VB35gqP83hNTcgbbWGDZF0J40Dr_aA"
     steps:
       - name: Dispatch one bounded crawler batch
         shell: bash
