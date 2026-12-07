@@ -640,3 +640,50 @@ main{margin:8px auto 36px!important}
   .eh-modebar{scroll-padding-inline:10px}
 }
 
+
+
+/* MOBILE VISUAL REPAIR — retain the approved master artwork; remove overlapping controls
+   and restore the emerald/black visual system across search, catalogs and discovery. */
+@media(max-width:900px){
+  .hero-art-wrap{width:100%!important;max-width:100%!important}
+  .approved-master-art{width:100%!important;max-width:100%!important;height:auto!important}
+}
+.hero-live-search .eh-quick-action{display:none!important}
+#eh-catalog-explorer,
+.eh-search-workspace,
+.eh-compact-search,
+#results,
+.discover-feed{
+  background:linear-gradient(145deg,#071d26,#030b13 78%)!important;
+  color:#effff6!important;
+  border-color:#1eff9a55!important;
+}
+.eh-search-workspace{border:1px solid #1eff9a55!important;border-radius:18px!important;padding:16px 18px 20px!important;box-shadow:0 10px 28px #0007!important}
+.eh-compact-search{border-radius:18px!important}
+.eh-modebar{border-bottom:1px solid #1eff9a55!important}
+.eh-mode{background:#061820!important;color:#dfffee!important;border:1px solid #237b59!important;border-radius:9px!important}
+.eh-mode.active,.eh-mode:hover{background:linear-gradient(135deg,#125c43,#0b302b)!important;color:#caff9c!important;border-color:#aaff75!important}
+#results .eh-welcome,#results .eh-welcome span,#results .source,#results .result-count{color:#a9cabb!important}
+#results .eh-welcome strong{color:#effff6!important}
+#results .result{background:transparent!important;border-bottom:1px solid #1eff9a33!important}
+#results .result a{color:#aaff75!important}
+#results .result p{color:#c1d8cd!important}
+#results #moreResults{background:#063b2e!important;color:#eafff5!important;border:1px solid #39ff9a!important}
+#eh-catalog-explorer{margin:14px 0!important;padding:18px!important;border:1px solid #39ff9a66!important;border-radius:16px!important}
+#eh-catalog-explorer h2{color:#f5c66b!important}
+#eh-catalog-explorer p{color:#c8ded6!important}
+.discover-feed{border:1px solid #1eff9a55!important;border-radius:18px!important}
+.discover-header h2,.discover-card h3{color:#f4fff8!important}
+.discover-header p,.discover-meta,.discover-footer{color:#b8d5c9!important}
+.discover-card{background:#09242a!important;border-color:#237b59!important;color:#effff6!important}
+.discover-card-body{background:#09242a!important}
+.discover-topic{background:#061820!important;color:#dfffee!important;border-color:#237b59!important}
+.discover-topic.active{background:#125c43!important;color:#caff9c!important;border-color:#aaff75!important}
+.discover-loading,.discover-empty{background:#04131d!important;color:#c8ded6!important;border-color:#237b59!important}
+.discover-refresh{background:#063b2e!important;color:#eafff5!important;border-color:#39ff9a!important}
+@media(max-width:680px){
+  .eh-search-workspace{width:100%!important;margin:8px auto 16px!important;padding:12px 10px 16px!important;border-radius:14px!important}
+  .eh-mode{padding:0 12px!important}
+  .discover-feed{width:100%!important;margin:0 auto 18px!important;padding:17px 12px!important}
+  #eh-catalog-explorer{margin:12px 0!important;padding:14px!important}
+}
