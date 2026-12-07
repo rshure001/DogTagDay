@@ -113,22 +113,27 @@ main,.hero,.dashboard,.eh-search-workspace,.eh-compact-search,.discover-feed,.li
   </div>
 </header>
 <main>
-<section class="hero">
+<section class="hero eh-visual-hero" aria-label="Everything Hub search">
   <div class="hero-art-wrap">
-    <img class="approved-master-art" src="./assets/everythinghub-approved.png" alt="Realistic emerald octopus with a glowing gold brain and eight detailed tentacles" />
-    <form class="search hero-live-search" id="search">
-      
-      <input id="q" type="text" inputmode="search" aria-label="Search Everything Hub" placeholder="Search Everything within reach…" autocomplete="off" />
-      <button type="submit">Search</button>
+    <img class="approved-master-art" src="./assets/everythinghub-approved.png" alt="Everything Hub emerald octopus search artwork" />
+    <form class="search hero-live-search" id="search" role="search">
+      <input id="q" type="search" inputmode="search" aria-label="Search Everything Hub" placeholder="Search anything…" autocomplete="off" />
+      <button type="submit" aria-label="Search">Search</button>
     </form>
+    <nav class="eh-modebar eh-art-modebar" aria-label="Search categories">
+      <button class="eh-mode active" type="button" data-mode="web" aria-label="Web">Web</button>
+      <button class="eh-mode" type="button" data-mode="news" aria-label="News">News</button>
+      <button class="eh-mode" type="button" data-mode="images" aria-label="Images">Images</button>
+      <button class="eh-mode" type="button" data-mode="videos" aria-label="Videos">Videos</button>
+      <button class="eh-mode" type="button" data-mode="shopping" aria-label="Shopping">Shopping</button>
+      <button class="eh-mode" type="button" data-mode="places" aria-label="Places">Places</button>
+      <button class="eh-mode" type="button" data-mode="business" aria-label="Business">Business</button>
+      <button class="eh-mode" type="button" data-mode="research" aria-label="Research">Research</button>
+    </nav>
   </div>
-<div class="tagline">EVERYTHING HUB · EVERYTHING WITHIN REACH</div>
 </section>
-<section class="eh-search-workspace eh-compact-search" aria-label="Search categories and results">
- <nav class="eh-modebar" aria-label="Search categories">
-  <button class="eh-mode active" type="button" data-mode="web">Web</button><button class="eh-mode" type="button" data-mode="news">News</button><button class="eh-mode" type="button" data-mode="images">Images</button><button class="eh-mode" type="button" data-mode="videos">Videos</button><button class="eh-mode" type="button" data-mode="shopping">Shopping</button><button class="eh-mode" type="button" data-mode="places">Places</button><button class="eh-mode" type="button" data-mode="business">Business</button><button class="eh-mode" type="button" data-mode="research">Research</button>
- </nav>
- <section id="results" class="eh-results" aria-live="polite"></section>
+<section class="eh-search-workspace eh-compact-search" aria-label="Search results">
+  <section id="results" class="eh-results" aria-live="polite"></section>
 </section>
 
 <section class="discover-feed" aria-label="Discover stories">
