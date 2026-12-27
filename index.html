@@ -228,7 +228,7 @@ footer span{color:var(--gold)}.wraparound{padding:42px 18px;background:#0d1c2f;b
   const lastRecorded=6432;
   if(el){
     el.textContent=lastRecorded.toLocaleString('en-US');
-    if(status)status.textContent='LAST RECORDED VISITS • LIVE COUNTER TEMPORARILY UNAVAILABLE';
+    if(status)status.textContent='LAST RECORDED VISITS';
     fetch('https://ynleeweezwkdbisaiovq.supabase.co/functions/v1/dogtagday-counter',{method:'GET',cache:'no-store'})
       .then(r=>{if(!r.ok)throw new Error('counter');return r.json()})
       .then(d=>{
