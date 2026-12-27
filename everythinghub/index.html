@@ -284,22 +284,13 @@ async function loadDiscoverFeed(topic='world'){
  target.innerHTML='<div class="discover-loading">Finding fresh stories…</div>';
  target.dataset.error='';
  document.querySelectorAll('.discover-topic').forEach(b=>b.classList.toggle('active',b.dataset.topic===topic));
- const queries={
-  world:'latest world news today',
-  technology:'latest technology news artificial intelligence',
-  sports:'latest sports news',
-  entertainment:'latest entertainment news movies music',
-  business:'latest business news economy markets'
- };
  try{
-  const u=new URL(functionEndpoint('everything-hub-independent-search'));
-  u.searchParams.set('q',queries[topic]||queries.world);
-  const response=await fetch(u.toString(),{headers:{apikey:EH_PUBLIC_KEY,accept:'application/json'}});
-  if(!response.ok)throw Error('Bing RSS discovery '+response.status);
+  const response=await fetch('/api/discover?topic='+encodeURIComponent(topic),{headers:{accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw Error('Independent news feed '+response.status);
   const data=await response.json();
   const stories=(data.results||[]).filter(a=>a.title&&a.url).slice(0,12);
-  if(!stories.length)throw Error('Bing RSS returned no stories for '+topic);
-  target.dataset.provider=data.provider||'Bing RSS';
+  if(!stories.length)throw Error('No current stories returned for '+topic);
+  target.dataset.provider=data.provider||'GDELT';
   target.innerHTML=stories.map(a=>{
    const href=safe(a.url),img=window.EHMediaPreviewPolicy?.isMediaPreviewAllowed(a)===true?safe(a.image||''):'#';
    const title=esc(a.title),source=esc(a.source||host(a.url));
@@ -309,7 +300,7 @@ async function loadDiscoverFeed(topic='world'){
   }).join('');
  }catch(error){
   target.dataset.error=String(error).slice(0,180);
-  target.innerHTML='<div class="discover-empty">The live story feed is temporarily unavailable. Search still works above; please refresh to retry.</div>';
+  target.innerHTML='<div class="discover-empty">The live story feed is temporarily unavailable. Search remains available above.</div>';
  }
 }
 document.querySelectorAll('.discover-topic').forEach(button=>button.addEventListener('click',()=>loadDiscoverFeed(button.dataset.topic)));
