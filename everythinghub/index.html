@@ -127,7 +127,17 @@ main{width:min(980px,calc(100% - 28px))!important;max-width:980px!important;marg
 .divisions,.dashboard,.live-media{display:none!important}
 @media(max-width:680px){main{width:100%!important;margin:16px auto 24px!important;padding:0 12px!important}.eh-octopus-art{display:none!important}.approved-master-art{display:block!important;width:min(700px,100%)!important;height:auto!important;margin:0 auto 8px!important}.hero-live-search{width:100%!important;height:52px!important;min-height:52px!important;padding:5px 7px 5px 14px!important}.hero-live-search input{font-size:14px!important}.hero-live-search button{height:40px!important;min-width:78px!important;padding:0 14px!important}.eh-art-modebar{justify-content:flex-start!important;margin:14px auto 0!important;padding-bottom:4px!important}.eh-art-modebar .eh-mode{height:38px!important;padding:0 13px!important;font-size:12px!important}.discover-feed{width:100%!important;margin:16px auto 22px!important;padding:18px 0!important}}
 </style>
-</head>
+<style id="eh-inline-artwork-theme">
+#eh-inline-art{display:block!important;position:relative;width:100%;max-width:709px;min-height:510px;margin:0 auto 14px;padding:24px 12px 0;overflow:hidden;text-align:center;border-radius:22px;background:radial-gradient(ellipse at 50% 55%,#0b3826 0%,#041b12 48%,#010906 100%);box-shadow:inset 0 0 48px #1d9b5830,0 12px 35px #00150c25}
+.eh-art-brand{font-family:Arial,sans-serif;font-size:clamp(38px,8vw,65px);font-weight:900;letter-spacing:-3px;color:#f4d77c;text-shadow:0 2px 0 #76521b,0 0 18px #d9ad4a66}
+.eh-art-brand span{color:#79e99a}.eh-art-tagline{margin-top:0;color:#d7c58b;font:700 11px/1.4 Arial,sans-serif;letter-spacing:5px}
+.eh-octopus-illustration{display:block;width:100%;height:auto;max-height:440px;margin:0 auto}
+.hero-live-search{z-index:2!important;border:2px solid #39db83!important;box-shadow:0 0 0 3px #1ba85a22,0 0 22px #23d77a55!important}
+.hero-live-search button{background:linear-gradient(135deg,#13894e,#07552f)!important}
+.eh-art-modebar .eh-mode{border-color:#238a54!important;color:#17643b!important}
+.eh-art-modebar .eh-mode.active{background:#e3f8e9!important;border-color:#23a85c!important;color:#075b32!important}
+@media(max-width:680px){#eh-inline-art{min-height:0;padding:18px 8px 0;border-radius:14px}.eh-art-tagline{letter-spacing:3px;font-size:9px}.eh-octopus-illustration{max-height:none}}
+</style></head>
 <body>
 <header class="topbar">
   <div class="weather-chip" aria-label="Las Vegas weather">
@@ -145,7 +155,49 @@ main{width:min(980px,calc(100% - 28px))!important;max-width:980px!important;marg
 <main>
 <section class="hero eh-visual-hero" aria-label="Everything Hub search">
   <div class="hero-art-wrap">
-    <img class="approved-master-art" src="./assets/everythinghub-approved.png" alt="Everything Hub approved emerald-and-gold octopus artwork" loading="eager" />
+    <div id="eh-inline-art" role="img" aria-label="Everything Hub emerald and gold octopus above a glowing Earth">
+      <div class="eh-art-brand">Everything<span>Hub</span></div>
+      <div class="eh-art-tagline">EVERYTHING WITHIN REACH</div>
+      <svg class="eh-octopus-illustration" viewBox="0 0 709 510" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="eh-deep" cx="50%" cy="45%" r="65%"><stop stop-color="#124b35"/><stop offset=".62" stop-color="#062719"/><stop offset="1" stop-color="#010b08"/></radialGradient>
+          <linearGradient id="eh-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a0"/><stop offset=".4" stop-color="#d9a83d"/><stop offset="1" stop-color="#8b5a13"/></linearGradient>
+          <linearGradient id="eh-green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9ff9a"/><stop offset=".48" stop-color="#20b66b"/><stop offset="1" stop-color="#075a38"/></linearGradient>
+          <radialGradient id="eh-earth" cx="35%" cy="30%" r="70%"><stop stop-color="#b9ffd2"/><stop offset=".24" stop-color="#2abf82"/><stop offset=".7" stop-color="#075b54"/><stop offset="1" stop-color="#031c2c"/></radialGradient>
+          <filter id="eh-glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="eh-soft"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <ellipse cx="354" cy="257" rx="270" ry="230" fill="url(#eh-deep)" opacity=".7"/>
+        <g fill="none" stroke-linecap="round" filter="url(#eh-glow)">
+          <path d="M300 218 C220 194 205 240 229 282 C255 326 190 357 126 326 C84 306 66 333 91 367" stroke="url(#eh-gold)" stroke-width="25"/>
+          <path d="M319 228 C263 270 279 319 238 350 C198 381 153 376 145 410" stroke="url(#eh-green)" stroke-width="27"/>
+          <path d="M337 238 C316 294 341 337 315 378 C290 416 250 422 254 458" stroke="url(#eh-gold)" stroke-width="23"/>
+          <path d="M365 238 C390 293 369 333 395 375 C419 413 460 422 455 458" stroke="url(#eh-green)" stroke-width="24"/>
+          <path d="M389 225 C451 265 432 316 475 347 C516 377 562 369 572 407" stroke="url(#eh-gold)" stroke-width="26"/>
+          <path d="M410 210 C485 185 510 233 483 278 C458 320 525 350 590 320 C632 300 650 330 625 365" stroke="url(#eh-green)" stroke-width="25"/>
+          <path d="M292 208 C233 164 250 127 292 126" stroke="url(#eh-green)" stroke-width="19"/>
+          <path d="M416 208 C474 163 458 125 417 125" stroke="url(#eh-gold)" stroke-width="19"/>
+        </g>
+        <g fill="none" stroke="#d5ffd2" stroke-width="3" opacity=".55">
+          <path d="M300 218 C220 194 205 240 229 282 C255 326 190 357 126 326"/>
+          <path d="M319 228 C263 270 279 319 238 350 C198 381 153 376 145 410"/>
+          <path d="M389 225 C451 265 432 316 475 347 C516 377 562 369 572 407"/>
+          <path d="M410 210 C485 185 510 233 483 278 C458 320 525 350 590 320"/>
+        </g>
+        <path d="M267 220 C250 160 280 87 355 80 C430 87 459 160 443 220 C429 267 397 282 355 282 C313 282 281 267 267 220Z" fill="url(#eh-green)" stroke="#c4ffb4" stroke-width="4" filter="url(#eh-glow)"/>
+        <path d="M285 160 C300 112 330 99 355 99 C390 99 418 123 428 162" fill="none" stroke="#e4ffc9" stroke-width="5" opacity=".42"/>
+        <ellipse cx="329" cy="204" rx="12" ry="18" fill="#03130d"/><ellipse cx="382" cy="204" rx="12" ry="18" fill="#03130d"/>
+        <circle cx="333" cy="198" r="4" fill="#fff5c1"/><circle cx="386" cy="198" r="4" fill="#fff5c1"/>
+        <path d="M337 235 Q355 248 373 235" fill="none" stroke="#062516" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#d7ffd0" opacity=".75"><circle cx="300" cy="232" r="4"/><circle cx="410" cy="232" r="4"/><circle cx="354" cy="67" r="4"/><circle cx="188" cy="151" r="3"/><circle cx="528" cy="160" r="3"/></g>
+        <g filter="url(#eh-glow)">
+          <circle cx="355" cy="445" r="53" fill="url(#eh-earth)" stroke="#9affbd" stroke-width="3"/>
+          <path d="M326 411 l18 -12 13 7 4 16 -12 9 -3 18 -16 -4 -9 -19Z M377 411 l17 7 11 17 -10 16 -15 -4 -9 -19Z M344 464 l16 -6 12 13 -8 18 -15 4 -10 -16Z" fill="#a9f2a4" opacity=".85"/>
+          <ellipse cx="355" cy="445" rx="66" ry="15" fill="none" stroke="#a2ffd0" stroke-width="2" opacity=".8" transform="rotate(-22 355 445)"/>
+        </g>
+        <ellipse cx="355" cy="445" rx="85" ry="8" fill="#32d98a" opacity=".18" filter="url(#eh-soft)"/>
+      </svg>
+    </div>
 
     <form class="search hero-live-search" id="search" role="search">
       <input id="q" type="search" inputmode="search" aria-label="Search Everything Hub" placeholder="Search anything…" autocomplete="off" />
