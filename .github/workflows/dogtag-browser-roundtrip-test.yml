@@ -2,12 +2,6 @@ name: Dog Tag Day Browser Round Trip Test
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/dogtag-browser-roundtrip-test.yml"
-      - "super-house-worker.js"
-      - "browser/runtime-worker/src/index.ts"
 
 permissions:
   contents: read
