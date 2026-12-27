@@ -1,11 +1,8 @@
 name: Dog Tag Day Super Browser Worker
 
 on:
+  # Manual-only while Supabase organization quota is restricted.
   workflow_dispatch:
-  push:
-    branches: [main]
-  schedule:
-    - cron: '0 */5 * * *'
 
 permissions:
   contents: read
