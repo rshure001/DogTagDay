@@ -353,6 +353,12 @@ loadDashboard();
 
 function functionEndpoint(name){return EH_SUPABASE_URL+'/functions/v1/'+name;}
 async function searchCrawlerIndex(query,offset=0,mode=selectedMode){
+ if(mode==='web'&&window.EverythingHubSearch?.create){
+  if(offset>0)return {results:[],catalogResults:[],count:0,totalMatches:0,indexedPages:0,hasMore:false,source:'Everything Hub verified public crawler index',indexTransport:'query-shards'};
+  const engine=await window.EverythingHubSearch.create({query,maxParallel:4});
+  const results=engine.search(query,{limit:50}).map(x=>({...x,description:x.description||'',snippet:x.snippet||x.description||'',source:host(x.url),origin:'Everything Hub public crawler index',mediaType:'web',score:x.score}));
+  return {results,catalogResults:[],catalogPreview:{status:'static-index',previewOnly:true},count:results.length,totalMatches:results.length,indexedPages:engine.pageCount,hasMore:false,source:'Everything Hub verified public crawler index',indexUpdatedAt:engine.updatedAt,indexTransport:engine.transport,indexScan:{candidateShardCount:engine.selectedShardCount||0,totalCandidateShardCount:engine.totalCandidateShardCount||0,candidatePageCount:engine.candidatePageCount||0,totalCandidatePageCount:engine.totalCandidatePageCount||0,candidateTruncated:Boolean(engine.candidateTruncated)}};
+ }
  const lanes={web:null,news:'news',images:'general',videos:'general',shopping:'business',places:'culture',business:'business',research:'science'};
  const [searchResult,catalogResult]=await Promise.allSettled([
   (async()=>{
