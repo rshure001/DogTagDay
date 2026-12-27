@@ -115,7 +115,31 @@ main,.hero,.dashboard,.eh-search-workspace,.eh-compact-search,.discover-feed,.li
 <main>
 <section class="hero eh-visual-hero" aria-label="Everything Hub search">
   <div class="hero-art-wrap">
-    <img class="approved-master-art" src="./assets/everythinghub-approved.png" alt="Everything Hub emerald octopus search artwork" />
+    <div class="eh-octopus-art" role="img" aria-label="Emerald octopus mascot">
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <radialGradient id="eh-head" cx="42%" cy="28%" r="75%"><stop offset="0" stop-color="#d7ff91"/><stop offset=".48" stop-color="#43d982"/><stop offset="1" stop-color="#08765b"/></radialGradient>
+ <linearGradient id="eh-arm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#baff78"/><stop offset=".5" stop-color="#28c879"/><stop offset="1" stop-color="#05614d"/></linearGradient>
+ <filter id="eh-glow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<ellipse cx="320" cy="270" rx="225" ry="18" fill="#00b879" opacity=".12" filter="url(#eh-glow)"/>
+<g fill="none" stroke="url(#eh-arm)" stroke-width="30" stroke-linecap="round">
+ <path d="M265 178 C190 155 166 204 110 218 S60 205 48 174"/>
+ <path d="M282 184 C230 220 222 256 162 260 S122 244 118 232"/>
+ <path d="M302 187 C275 238 290 267 254 278"/>
+ <path d="M375 178 C450 155 474 204 530 218 S580 205 592 174"/>
+ <path d="M358 184 C410 220 418 256 478 260 S518 244 522 232"/>
+ <path d="M338 187 C365 238 350 267 386 278"/>
+</g>
+<g fill="url(#eh-head)" stroke="#d4ff8a" stroke-width="4">
+ <path d="M224 150 C220 78 258 30 320 28 C382 30 420 78 416 150 C412 205 374 226 320 226 C266 226 228 205 224 150Z"/>
+</g>
+<ellipse cx="282" cy="139" rx="30" ry="38" fill="#f3fff1"/><ellipse cx="358" cy="139" rx="30" ry="38" fill="#f3fff1"/>
+<ellipse cx="286" cy="146" rx="14" ry="22" fill="#073b31"/><ellipse cx="354" cy="146" rx="14" ry="22" fill="#073b31"/>
+<circle cx="291" cy="137" r="5" fill="#fff"/><circle cx="359" cy="137" r="5" fill="#fff"/>
+<path d="M296 184 Q320 202 344 184" fill="none" stroke="#064c3b" stroke-width="6" stroke-linecap="round"/>
+<g fill="#e7ffb9" opacity=".8"><circle cx="248" cy="100" r="5"/><circle cx="392" cy="100" r="5"/></g>
+</svg></div>
     <form class="search hero-live-search" id="search" role="search">
       <input id="q" type="search" inputmode="search" aria-label="Search Everything Hub" placeholder="Search anything…" autocomplete="off" />
       <button type="submit" aria-label="Search">Search</button>
