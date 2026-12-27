@@ -1,11 +1,8 @@
 name: Dog Tag Browser Worker
 # runner-kick
 on:
-  push:
-    branches: [main]
+  # Manual-only while the shared Supabase organization is quota-restricted.
   workflow_dispatch:
-  schedule:
-    - cron: '*/15 * * * *'
 permissions:
   id-token: write
   contents: read
