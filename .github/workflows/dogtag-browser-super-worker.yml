@@ -81,5 +81,5 @@ jobs:
         env:
           DOGTAG_SUPER_HOUSE_URL: https://ynleeweezwkdbisaiovq.supabase.co/functions/v1/dogtag-browser-runtime
           DOGTAG_CDP_URL: http://127.0.0.1:9222
-          DOGTAG_POLL_MS: '800'
+          DOGTAG_POLL_MS: '10000'
         run: npm start
