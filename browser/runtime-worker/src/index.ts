@@ -2,7 +2,7 @@ import { chromium, Page } from 'playwright-core';
 
 const superHouse = process.env.DOGTAG_SUPER_HOUSE_URL || 'https://ynleeweezwkdbisaiovq.supabase.co/functions/v1/dogtag-browser-runtime';
 const cdpUrl = process.env.DOGTAG_CDP_URL || 'http://127.0.0.1:9222';
-const pollMs = Number(process.env.DOGTAG_POLL_MS || 1200);
+const pollMs = Number(process.env.DOGTAG_POLL_MS || 10000);
 let runtimeToken = process.env.DOGTAG_RUNTIME_TOKEN || '';
 let runtimeTokenRefreshedAt = runtimeToken ? Date.now() : 0;
 
