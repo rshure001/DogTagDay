@@ -2,11 +2,7 @@ name: Everything Hub crawler fallback
 
 # Backend-only scheduler for Everything Hub. This workflow does not build or deploy the DogTagDay website.
 on:
-  push:
-    paths:
-      - ".github/workflows/eh-crawler-dispatch.yml"
-  schedule:
-    - cron: "*/5 * * * *"
+  # Manual-only while Supabase is restricted; prevents futile 402 retries.
   workflow_dispatch:
 
 permissions:
