@@ -1,0 +1,49 @@
+name: Dog Tag Day Worker Kill Switch
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type STOP to cancel active Dog Tag Day Super Browser Worker runs"
+        required: true
+        type: string
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: dogtag-worker-kill-switch
+  cancel-in-progress: false
+
+jobs:
+  stop-worker:
+    if: ${{ inputs.confirm == 'STOP' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find and cancel only the Dog Tag Day Super Browser Worker
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          WORKFLOW_ID: "369675305"
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${REPOSITORY}"
+          echo "Checking active runs for workflow ${WORKFLOW_ID}..."
+          runs="$(curl -fsS -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}/actions/workflows/${WORKFLOW_ID}/runs?status=in_progress&per_page=100")"
+          ids="$(printf '%s' "$runs" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("\n".join(str(r["id"]) for r in d.get("workflow_runs",[]) if r.get("status") in ("in_progress","queued")))')"
+          if [ -z "$ids" ]; then
+            echo "No active worker runs found."
+            exit 0
+          fi
+          while IFS= read -r run_id; do
+            [ -n "$run_id" ] || continue
+            echo "Requesting cancellation for worker run ${run_id}"
+            curl -fsS -X POST -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}/actions/runs/${run_id}/cancel" >/dev/null
+          done <<< "$ids"
+          echo "Cancellation requests submitted. Checking final status..."
+          sleep 8
+          for run_id in $ids; do
+            curl -fsS -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}/actions/runs/${run_id}" | python3 -c 'import json,sys; r=json.load(sys.stdin); print(f"run {r["id"]}: {r["status"]} / {r.get("conclusion")}")'
+          done
