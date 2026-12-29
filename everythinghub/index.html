@@ -153,6 +153,62 @@ main{width:min(980px,calc(100% - 28px))!important;max-width:980px!important;marg
 }
 
 </style>
+
+<style id="eh-artwork-hotspot-repair">
+/* Keep the approved artwork untouched; place working controls over its printed search and eight category targets. */
+.hero-art-wrap{position:relative!important;display:block!important;overflow:visible!important}
+#search.hero-live-search{
+ position:absolute!important;left:30.2%!important;top:44.2%!important;
+ transform:none!important;width:41.5%!important;height:7%!important;min-height:0!important;
+ margin:0!important;padding:0!important;gap:0!important;display:flex!important;
+ border:0!important;border-radius:999px!important;background:transparent!important;
+ box-shadow:none!important;z-index:10!important;overflow:hidden!important
+}
+#search.hero-live-search #q{
+ flex:0 0 69%!important;width:69%!important;min-width:0!important;height:100%!important;
+ margin-left:8%!important;padding:0 5px!important;border:0!important;outline:0!important;
+ border-radius:0!important;background:#f8fff9!important;color:#173e26!important;
+ caret-color:#173e26!important;font-size:clamp(8px,1.2vw,14px)!important
+}
+#search.hero-live-search #q::placeholder{color:transparent!important;opacity:0!important}
+#search.hero-live-search button{
+ flex:0 0 23%!important;width:23%!important;min-width:0!important;height:100%!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;color:transparent!important;font-size:1px!important;
+ box-shadow:none!important;cursor:pointer!important
+}
+nav.eh-art-modebar{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+ border:0!important;background:transparent!important;overflow:visible!important;
+ pointer-events:none!important;z-index:9!important
+}
+nav.eh-art-modebar .eh-mode{
+ position:absolute!important;display:block!important;width:23.5%!important;height:10.5%!important;
+ min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:999px!important;background:transparent!important;
+ color:transparent!important;box-shadow:none!important;opacity:1!important;
+ pointer-events:auto!important;cursor:pointer!important
+}
+nav.eh-art-modebar .eh-mode:nth-child(1){left:3.5%!important;top:20.2%!important}
+nav.eh-art-modebar .eh-mode:nth-child(2){left:3.5%!important;top:59.5%!important}
+nav.eh-art-modebar .eh-mode:nth-child(3){left:3.5%!important;top:46.4%!important}
+nav.eh-art-modebar .eh-mode:nth-child(4){left:3.5%!important;top:33.3%!important}
+nav.eh-art-modebar .eh-mode:nth-child(5){left:73.0%!important;top:20.2%!important}
+nav.eh-art-modebar .eh-mode:nth-child(6){left:73.0%!important;top:33.3%!important}
+nav.eh-art-modebar .eh-mode:nth-child(7){left:73.0%!important;top:46.4%!important}
+nav.eh-art-modebar .eh-mode:nth-child(8){left:73.0%!important;top:59.5%!important}
+nav.eh-art-modebar .eh-mode:focus-visible{
+ outline:3px solid #a7ff78!important;outline-offset:2px!important;
+ background:rgba(91,255,120,.12)!important
+}
+@media(max-width:680px){
+ #search.hero-live-search{left:30.2%!important;top:44.2%!important;width:41.5%!important;height:7%!important}
+ #search.hero-live-search #q{font-size:clamp(7px,1.7vw,10px)!important;padding:0 2px!important}
+ nav.eh-art-modebar .eh-mode{height:10.5%!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
