@@ -126,6 +126,32 @@ main{width:min(980px,calc(100% - 28px))!important;max-width:980px!important;marg
 .discover-refresh{background:#fff!important;color:#137333!important;border-color:#b7dfc5!important}
 .divisions,.dashboard,.live-media{display:none!important}
 @media(max-width:680px){main{width:100%!important;margin:16px auto 24px!important;padding:0 12px!important}.eh-octopus-art{display:none!important}.approved-master-art{display:block!important;width:min(700px,100%)!important;height:auto!important;margin:0 auto 8px!important}.hero-live-search{width:100%!important;height:52px!important;min-height:52px!important;padding:5px 7px 5px 14px!important}.hero-live-search input{font-size:14px!important}.hero-live-search button{height:40px!important;min-width:78px!important;padding:0 14px!important}.eh-art-modebar{justify-content:flex-start!important;margin:14px auto 0!important;padding-bottom:4px!important}.eh-art-modebar .eh-mode{height:38px!important;padding:0 13px!important;font-size:12px!important}.discover-feed{width:100%!important;margin:16px auto 22px!important;padding:18px 0!important}}
+
+/* Final artwork alignment: keep one functional search control on the artwork itself. */
+.hero-art-wrap{position:relative!important}
+.hero-live-search{
+ position:absolute!important;top:44.2%!important;left:30.2%!important;
+ transform:none!important;width:41.5%!important;height:7%!important;min-height:0!important;
+ margin:0!important;padding:0!important;gap:0!important;display:flex!important;
+ border:0!important;border-radius:999px!important;background:transparent!important;
+ box-shadow:none!important;z-index:5!important;overflow:hidden!important
+}
+.hero-live-search input{
+ flex:1 1 auto!important;width:78%!important;height:100%!important;min-width:0!important;
+ padding:0 5px!important;border:0!important;outline:0!important;background:transparent!important;
+ color:transparent!important;caret-color:#111!important;font-size:12px!important
+}
+.hero-live-search input::placeholder{color:transparent!important;opacity:0!important}
+.hero-live-search button{
+ flex:0 0 23%!important;width:23%!important;min-width:0!important;height:100%!important;
+ padding:0!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;color:transparent!important;font-size:1px!important
+}
+.eh-art-modebar{display:none!important}
+@media(max-width:680px){
+ .hero-live-search{top:44.2%!important;left:30.2%!important;width:41.5%!important;height:7%!important}
+}
+
 </style>
 </head>
 <body>
