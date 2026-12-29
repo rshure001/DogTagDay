@@ -896,3 +896,37 @@ main{width:min(980px,calc(100% - 28px))!important;max-width:980px!important;marg
   }
   .approved-master-art { width: 100% !important; max-width: 100% !important; }
 }
+
+
+/* 2026-12-29 phone-first finish: let the approved master artwork lead the page. */
+@media (max-width: 760px) {
+  header.topbar { display: none !important; }
+  main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto 28px !important;
+    padding: 0 !important;
+  }
+  .hero.eh-visual-hero {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .hero-art-wrap {
+    width: 100vw !important;
+    max-width: none !important;
+    margin: 0 0 0 calc(50% - 50vw) !important;
+    border-radius: 0 !important;
+  }
+  .approved-master-art {
+    width: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  #eh-catalog-explorer { display: none !important; }
+}
