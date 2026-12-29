@@ -845,3 +845,16 @@ main{width:min(980px,calc(100% - 28px))!important;max-width:980px!important;marg
  .hero-live-search{left:30.2%!important;top:44.2%!important;width:41.5%!important;height:7%!important}
  .hero-live-search input{font-size:clamp(11px,2.8vw,15px)!important;padding:0 2px!important}
 }
+
+
+/* Screenshot correction: move the live search onto the artwork's printed search slot and hide duplicate tabs below it. */
+.hero-art-wrap{position:relative!important}
+.hero-art-wrap>.hero-live-search{top:32.6%!important;left:30.2%!important;width:41.5%!important;height:7%!important}
+.hero-art-wrap>.eh-art-modebar{position:absolute!important;inset:0!important;display:block!important}
+.eh-modebar:not(.eh-art-modebar){display:none!important}
+.search-tabs{display:none!important}
+@media(max-width:680px){
+ .hero-art-wrap>.hero-live-search{top:32.6%!important;left:30.2%!important;width:41.5%!important;height:7%!important}
+ .eh-modebar:not(.eh-art-modebar){display:none!important}
+ .search-tabs{display:none!important}
+}
