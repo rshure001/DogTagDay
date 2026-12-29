@@ -783,3 +783,65 @@ main{width:min(980px,calc(100% - 28px))!important;max-width:980px!important;marg
  .eh-art-modebar .eh-mode{height:38px!important;padding:0 13px!important;font-size:12px!important}
  .discover-feed{width:100%!important;margin:16px auto 22px!important;padding:18px 0!important}
 }
+
+
+/* FINAL RESTORE: approved master artwork with working controls aligned to its printed layout. */
+.hero-art-wrap{
+ position:relative!important;display:block!important;
+ width:min(709px,100%)!important;max-width:709px!important;
+ margin:0 auto!important;overflow:visible!important;line-height:0!important;
+}
+.approved-master-art{
+ display:block!important;width:100%!important;max-width:100%!important;
+ height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;
+ margin:0!important;border:0!important;border-radius:0!important;
+}
+.hero-live-search{
+ position:absolute!important;left:30.2%!important;top:44.2%!important;
+ width:41.5%!important;height:7%!important;min-height:0!important;
+ margin:0!important;padding:0 1%!important;transform:none!important;
+ display:flex!important;align-items:center!important;gap:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;z-index:12!important;overflow:hidden!important;
+}
+.hero-live-search input{
+ flex:0 0 76%!important;width:76%!important;min-width:0!important;
+ height:100%!important;padding:0 5px!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:#fff!important;
+ color:#17251d!important;font-size:clamp(12px,2vw,17px)!important;
+ line-height:1.2!important;
+}
+.hero-live-search input::placeholder{color:#68766d!important;opacity:1!important}
+.hero-live-search button{
+ flex:1 1 auto!important;min-width:0!important;width:auto!important;
+ height:100%!important;padding:0 4px!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:transparent!important;font-size:0!important;box-shadow:none!important;
+}
+.eh-art-modebar{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+ overflow:visible!important;background:transparent!important;border:0!important;
+ pointer-events:none!important;z-index:11!important;
+}
+.eh-art-modebar .eh-mode{
+ position:absolute!important;display:block!important;
+ width:23.5%!important;height:10.5%!important;min-width:0!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:transparent!important;
+ font-size:0!important;box-shadow:none!important;opacity:1!important;
+ pointer-events:auto!important;cursor:pointer!important;
+}
+.eh-art-modebar .eh-mode:nth-child(1){left:0!important;top:20.2%!important}
+.eh-art-modebar .eh-mode:nth-child(2){right:0!important;top:20.2%!important}
+.eh-art-modebar .eh-mode:nth-child(3){left:0!important;top:33.3%!important}
+.eh-art-modebar .eh-mode:nth-child(4){right:0!important;top:33.3%!important}
+.eh-art-modebar .eh-mode:nth-child(5){left:0!important;top:46.4%!important}
+.eh-art-modebar .eh-mode:nth-child(6){right:0!important;top:46.4%!important}
+.eh-art-modebar .eh-mode:nth-child(7){left:0!important;top:59.5%!important}
+.eh-art-modebar .eh-mode:nth-child(8){right:0!important;top:59.5%!important}
+@media(max-width:680px){
+ .hero-art-wrap{width:100%!important;max-width:709px!important}
+ .hero-live-search{left:30.2%!important;top:44.2%!important;width:41.5%!important;height:7%!important}
+ .hero-live-search input{font-size:clamp(11px,2.8vw,15px)!important;padding:0 2px!important}
+}
