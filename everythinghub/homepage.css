@@ -858,3 +858,41 @@ main{width:min(980px,calc(100% - 28px))!important;max-width:980px!important;marg
  .eh-modebar:not(.eh-art-modebar){display:none!important}
  .search-tabs{display:none!important}
 }
+
+
+/* 2026-12-29 mobile homepage restoration: remove duplicate masthead and give the approved master artwork the full phone viewport. */
+@media (max-width: 760px) {
+  .topbar { display: none !important; }
+  main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto 24px !important;
+    padding: 0 !important;
+  }
+  .hero, .eh-visual-hero {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .hero-art-wrap {
+    width: 100vw !important;
+    max-width: none !important;
+    margin: 0 0 0 calc(50% - 50vw) !important;
+    border-radius: 0 !important;
+  }
+  .approved-master-art {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+@media (min-width: 761px) {
+  .hero-art-wrap {
+    width: min(980px, 100%) !important;
+    max-width: 980px !important;
+  }
+  .approved-master-art { width: 100% !important; max-width: 100% !important; }
+}
