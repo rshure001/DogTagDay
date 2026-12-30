@@ -770,4 +770,33 @@ if(incomingQuery){input.value=incomingQuery;const incomingMode=incoming.get('mod
 })();
 </script>
 
+
+<style id="eh-search-text-readability-fix">
+/* Make typed search text and its placeholder readable on the approved artwork's search slot. */
+#search.hero-live-search #q{
+  color:#173e26!important;
+  -webkit-text-fill-color:#173e26!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(14px,2vw,18px)!important;
+  font-weight:500!important;
+  line-height:1.2!important;
+  letter-spacing:normal!important;
+  padding-left:2%!important;
+  padding-right:2%!important;
+  opacity:1!important;
+}
+#search.hero-live-search #q::placeholder{
+  color:#63756b!important;
+  -webkit-text-fill-color:#63756b!important;
+  font-size:inherit!important;
+  opacity:1!important;
+}
+@media(max-width:680px){
+  #search.hero-live-search #q{
+    font-size:14px!important;
+    line-height:1.15!important;
+  }
+}
+</style>
+
 </body></html>
