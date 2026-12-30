@@ -262,6 +262,27 @@ nav.eh-art-modebar .eh-mode:focus-visible{outline:3px solid #a7ff78!important;ou
 }
 </style>
 
+
+<style id="eh-mobile-overlay-final">
+/* Final mobile correction: keep the live form and category hit targets inside the approved artwork. */
+@media(max-width:760px){
+ main .hero.eh-visual-hero .hero-art-wrap{position:relative!important;display:block!important;width:100%!important;max-width:760px!important;margin:0 auto!important;overflow:visible!important}
+ main .hero.eh-visual-hero .hero-art-wrap>.approved-master-art{display:block!important;width:100%!important;height:auto!important;margin:0!important;object-fit:contain!important}
+ main .hero.eh-visual-hero #search.hero-live-search{position:absolute!important;display:flex!important;left:3.5%!important;top:46.2%!important;right:auto!important;bottom:auto!important;transform:none!important;width:93%!important;height:9.2%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;z-index:20!important}
+ main .hero.eh-visual-hero #search.hero-live-search #q{display:block!important;flex:0 0 75%!important;width:75%!important;height:100%!important;min-width:0!important;margin-left:10%!important;padding:0 2%!important;background:#fff!important;color:#173e26!important;font-size:clamp(9px,2.2vw,14px)!important}
+ main .hero.eh-visual-hero #search.hero-live-search button{display:block!important;flex:0 0 15%!important;width:15%!important;height:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;color:transparent!important;border:0!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;z-index:19!important;pointer-events:none!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode{position:absolute!important;display:block!important;width:23%!important;height:11.5%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;background:transparent!important;color:transparent!important;box-shadow:none!important;pointer-events:auto!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode:nth-child(1){left:2.5%!important;top:57.5%!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode:nth-child(2){left:26.5%!important;top:57.5%!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode:nth-child(3){left:50.5%!important;top:57.5%!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode:nth-child(4){left:74.5%!important;top:57.5%!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode:nth-child(5){left:2.5%!important;top:70.5%!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode:nth-child(6){left:26.5%!important;top:70.5%!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode:nth-child(7){left:50.5%!important;top:70.5%!important}
+ main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode:nth-child(8){left:74.5%!important;top:70.5%!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
