@@ -799,4 +799,68 @@ if(incomingQuery){input.value=incomingQuery;const incomingMode=incoming.get('mod
 }
 </style>
 
+
+<style id="eh-google-search-below-art-final">
+/* Keep the approved artwork intact; put the usable Google-style search experience directly beneath it. */
+.hero-art-wrap{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  position:relative!important;width:min(980px,100%)!important;max-width:980px!important;
+  margin:0 auto!important;overflow:visible!important;gap:0!important;
+}
+.hero-art-wrap>.approved-master-art{
+  order:1!important;display:block!important;position:relative!important;
+  width:100%!important;max-width:100%!important;height:auto!important;
+  margin:0 auto 14px!important;object-fit:contain!important;
+}
+#search.hero-live-search{
+  order:2!important;position:relative!important;inset:auto!important;left:auto!important;top:auto!important;
+  transform:none!important;display:flex!important;align-items:center!important;gap:8px!important;
+  width:min(760px,94%)!important;height:58px!important;min-height:58px!important;
+  margin:0 auto!important;padding:6px 8px 6px 18px!important;
+  border:2px solid #70c96a!important;border-radius:999px!important;
+  background:#fff!important;box-shadow:0 2px 10px #0002!important;overflow:visible!important;z-index:2!important;
+}
+#search.hero-live-search #q{
+  flex:1 1 auto!important;width:auto!important;min-width:0!important;height:100%!important;
+  margin:0!important;padding:0 8px!important;border:0!important;outline:0!important;
+  border-radius:0!important;background:transparent!important;color:#202124!important;
+  -webkit-text-fill-color:#202124!important;caret-color:#18865b!important;
+  font:500 16px/1.2 Arial,Helvetica,sans-serif!important;opacity:1!important;
+}
+#search.hero-live-search #q::placeholder{
+  color:#70757a!important;-webkit-text-fill-color:#70757a!important;opacity:1!important;
+}
+#search.hero-live-search button{
+  flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:84px!important;height:42px!important;margin:0!important;padding:0 18px!important;
+  border:0!important;border-radius:999px!important;background:#18865b!important;color:#fff!important;
+  font:700 14px Arial,Helvetica,sans-serif!important;opacity:1!important;
+}
+.hero-art-wrap>nav.eh-art-modebar{
+  order:3!important;position:relative!important;inset:auto!important;left:auto!important;top:auto!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:8px!important;width:min(760px,94%)!important;height:auto!important;
+  margin:12px auto 20px!important;padding:0!important;overflow:visible!important;
+  border:0!important;background:transparent!important;pointer-events:auto!important;z-index:2!important;
+}
+.hero-art-wrap>nav.eh-art-modebar .eh-mode{
+  position:static!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:42px!important;min-width:0!important;margin:0!important;padding:8px 5px!important;
+  border:1px solid #dadce0!important;border-radius:10px!important;
+  background:#fff!important;color:#3c4043!important;font:600 13px Arial,Helvetica,sans-serif!important;
+  opacity:1!important;box-shadow:0 1px 3px #0001!important;pointer-events:auto!important;cursor:pointer!important;
+}
+.hero-art-wrap>nav.eh-art-modebar .eh-mode.active{
+  background:#e8f5ee!important;border-color:#b7dfc5!important;color:#137333!important;
+}
+@media(max-width:680px){
+  .hero-art-wrap{width:100%!important;max-width:100%!important;padding:0 0 8px!important}
+  .hero-art-wrap>.approved-master-art{width:100%!important;margin-bottom:12px!important}
+  #search.hero-live-search{width:94%!important;height:54px!important;min-height:54px!important;padding:5px 6px 5px 12px!important}
+  #search.hero-live-search #q{font-size:15px!important;padding:0 4px!important}
+  #search.hero-live-search button{min-width:70px!important;height:40px!important;padding:0 12px!important;font-size:13px!important}
+  .hero-art-wrap>nav.eh-art-modebar{width:94%!important;gap:7px!important;margin:10px auto 16px!important}
+  .hero-art-wrap>nav.eh-art-modebar .eh-mode{height:42px!important;font-size:12px!important}
+}
+</style>
 </body></html>
