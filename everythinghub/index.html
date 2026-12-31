@@ -824,4 +824,38 @@ if(incomingQuery){input.value=incomingQuery;const incomingMode=incoming.get('mod
 
 
 
+
+<style id="everythinghub-free-route-live-overlay-fix">
+/* Final cascade guard: keep the live search aligned with the approved vertical artwork. */
+main .hero.eh-visual-hero .hero-art-wrap{position:relative!important;isolation:isolate!important}
+main .hero.eh-visual-hero #search.hero-live-search{
+ position:absolute!important;display:flex!important;left:3.5%!important;top:46.2%!important;
+ right:auto!important;bottom:auto!important;transform:none!important;width:93%!important;height:9.2%!important;
+ min-height:0!important;margin:0!important;padding:0!important;z-index:30!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:auto!important;
+}
+main .hero.eh-visual-hero #search.hero-live-search #q{
+ display:block!important;flex:0 0 75%!important;width:75%!important;min-width:0!important;height:100%!important;
+ margin-left:10%!important;padding:0 2%!important;background:#fff!important;
+ color:#173e26!important;-webkit-text-fill-color:#173e26!important;
+ font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(12px,1.7vw,17px)!important;
+ font-weight:600!important;line-height:1.2!important;opacity:1!important;border:0!important;
+ border-radius:999px 0 0 999px!important;outline:0!important;box-shadow:none!important;
+}
+main .hero.eh-visual-hero #search.hero-live-search #q::placeholder{
+ color:#63756b!important;-webkit-text-fill-color:#63756b!important;opacity:1!important;
+}
+main .hero.eh-visual-hero #search.hero-live-search button{
+ display:block!important;flex:0 0 15%!important;width:15%!important;height:100%!important;
+ min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;
+ color:transparent!important;border:0!important;pointer-events:auto!important;
+}
+main .hero.eh-visual-hero nav.eh-art-modebar{z-index:31!important;pointer-events:none!important}
+main .hero.eh-visual-hero nav.eh-art-modebar .eh-mode{pointer-events:auto!important}
+@media(max-width:760px){
+ main .hero.eh-visual-hero .hero-art-wrap{width:100%!important;max-width:760px!important}
+ main .hero.eh-visual-hero #search.hero-live-search{top:46.2%!important;height:9.2%!important}
+ main .hero.eh-visual-hero #search.hero-live-search #q{font-size:14px!important}
+}
+</style>
 </body></html>
